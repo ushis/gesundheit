@@ -7,7 +7,7 @@ require (
 	github.com/go-redis/redis/v8 v8.11.5
 	github.com/gobwas/ws v1.3.2
 	github.com/google/uuid v1.6.0
-	github.com/rabbitmq/amqp091-go v1.9.0
+	github.com/rabbitmq/amqp091-go v1.14.0
 	github.com/tidwall/gjson v1.17.1
 	golang.org/x/crypto v0.45.0
 )
