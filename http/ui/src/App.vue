@@ -4,6 +4,7 @@ import { EventData, EventStream } from './gesundheit';
 import { groupBy } from './util';
 import Navbar from './components/Navbar.vue';
 import NodeCard from './components/NodeCard.vue';
+import { useFavicon } from "./useFavicon";
 
 const filter = ref('');
 const events = ref([] as Array<EventData>);
@@ -30,6 +31,8 @@ const stream = new EventStream((event) => {
   }
 });
 
+useFavicon(isHealthy);
+
 onBeforeMount(() => stream.connect());
 </script>
 
@@ -50,4 +53,3 @@ onBeforeMount(() => stream.connect());
     />
   </div>
 </template>
-

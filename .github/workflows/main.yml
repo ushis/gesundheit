@@ -15,8 +15,8 @@ jobs:
       GOFLAGS: "-trimpath -mod=readonly -modcacherw"
       CGO_ENABLED: "0"
     steps:
-      - uses: "actions/checkout@v4"
-      - uses: "actions/setup-node@v4"
+      - uses: "actions/checkout@v5"
+      - uses: "actions/setup-node@v6"
         with:
           node-version: 'current'
           cache: 'npm'
@@ -39,19 +39,19 @@ jobs:
     needs: [build]
     runs-on: "ubuntu-latest"
     steps:
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@v6
         with:
           name: gesundheit-386
           path: bin/386
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@v6
         with:
           name: gesundheit-amd64
           path: bin/amd64
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@v6
         with:
           name: gesundheit-arm
           path: bin/arm
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@v6
         with:
           name: gesundheit-arm64
           path: bin/arm64
@@ -89,11 +89,11 @@ jobs:
           echo -n "${PACKAGE_SIGNING_KEY}" | su build -c "gpg --import"
         env:
           PACKAGE_SIGNING_KEY: ${{ secrets.PACKAGE_SIGNING_KEY }}
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@v6
         with:
           name: gesundheit-${{ env.GOARCH }}
           path: build
-      - uses: "actions/checkout@v4"
+      - uses: "actions/checkout@v5"
         with:
           path: src
       - run: |
@@ -125,11 +125,11 @@ jobs:
             "armhf") echo "GOARCH=arm" >> "${GITHUB_ENV}";;
             *) echo "GOARCH=${{ matrix.arch }}" >> "${GITHUB_ENV}";;
           esac
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@v6
         with:
           name: gesundheit-${{ env.GOARCH }}
           path: bin
-      - uses: "actions/checkout@v4"
+      - uses: "actions/checkout@v5"
         with:
           path: src
       - run: |
@@ -154,16 +154,16 @@ jobs:
     needs: [deb]
     runs-on: "ubuntu-latest"
     steps:
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@v6
         with:
           name: deb-i386
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@v6
         with:
           name: deb-amd64
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@v6
         with:
           name: deb-armhf
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@v6
         with:
           name: deb-arm64
       - run: |
