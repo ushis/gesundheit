@@ -171,6 +171,9 @@ jobs:
         env:
           PACKAGE_SIGNING_KEY: ${{ secrets.PACKAGE_SIGNING_KEY }}
       - run: |
+          sudo apt update
+          sudo apt install -y apt-utils
+      - run: |
           apt-ftparchive packages . > Packages
           gzip -k -f Packages
           apt-ftparchive release . > Release
